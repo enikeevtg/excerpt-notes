@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Excerpt Notes — Card mockups</title>
+  <style>
+  :root {
+    color-scheme: light;
+    font: 16px/24px Inter, Arial, sans-serif;
+    color: #24242a;
+    background: #eeedf1;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  .board { max-width: 1336px; margin: 0 auto; padding: 48px; }
+  h1 { margin: 0 0 24px; font-size: 32px; line-height: 40px; letter-spacing: -0.02em; }
+  .variants { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 32px 40px; }
+  .variant { width: calc(50% - 20px); max-width: 600px; min-width: 0; }
+  .variant > h2 { margin: 0 0 8px; font-size: 14px; line-height: 20px; font-weight: 600; color: #62626e; }
+  .card { border: 1px solid #dddde3; border-radius: 8px; padding: 12px; background: #f7f7f8; }
+  .source-row { display: flex; align-items: flex-start; gap: 8px; }
+  .control { display: flex; align-items: center; justify-content: center; flex: 0 0 44px; width: 44px; height: 44px; color: #62626e; }
+  .grip { display: flex; flex-wrap: wrap; width: 8px; gap: 4px; }
+  .grip > i { flex: 0 0 2px; width: 2px; height: 2px; border-radius: 50%; background: #62626e; }
+  .metadata { display: flex; align-items: baseline; flex: 1 1 0; flex-wrap: wrap; gap: 0 8px; min-width: 0; padding: 10px 0; }
+  .title { margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; }
+  .location, .tags { color: #62626e; font-size: 12px; line-height: 18px; }
+  .chevron { width: 8px; height: 8px; border-right: 1.5px solid #62626e; border-bottom: 1.5px solid #62626e; transform: translateY(-2px) rotate(45deg); }
+  .expanded .chevron { transform: translateY(2px) rotate(225deg); }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 0 8px 52px; }
+  .collapsed .content { height: 72px; overflow: hidden; }
+  .quote { margin: 0; font-size: 16px; line-height: 24px; }
+  .dialogue { display: flex; flex-direction: column; gap: 8px; padding: 0 8px; }
+  .message { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .message.own { flex-direction: row-reverse; }
+  .message.mara { --accent: #4c6a9c; --bubble: #e6eaf1; }
+  .message.jon { --accent: #34776b; --bubble: #e3eeec; }
+  .message.own { --accent: #7057be; --bubble: #ebe7f6; }
+  .bubble-group { display: flex; align-items: flex-end; min-width: 0; }
+  .bubble { min-width: 0; max-width: 376px; padding: 4px 8px; border-radius: 8px 8px 8px 0; border-left: 4px solid var(--accent); background: var(--bubble); overflow-wrap: anywhere; }
+  .message.own .bubble-group { flex-direction: row-reverse; }
+  .message.own .bubble { border-radius: 8px 8px 0 8px; border-left: 0; border-right: 4px solid var(--accent); }
+  .tail { flex: 0 0 8px; width: 8px; height: 8px; background: var(--accent); clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+  .message.own .tail { clip-path: polygon(0 0, 100% 100%, 0 100%); }
+  .speaker { margin: 0 0 2px; font-size: 12px; line-height: 18px; font-weight: 600; color: #62626e; }
+  .line { margin: 0; font-size: 16px; line-height: 24px; }
+  .pencil { width: 13px; height: 5px; border: 1.5px solid #62626e; border-radius: 1px 2px 2px 1px; transform: rotate(-45deg); }
+  .collapsed .edit-message { visibility: hidden; }
+  .comment { margin-top: 12px; padding-top: 12px; border-top: 1px solid #dddde3; }
+  .comment h4 { margin: 0; font-size: 14px; line-height: 20px; font-weight: 600; }
+  .comment p { margin: 4px 0 8px; font-size: 14px; line-height: 21px; }
+  .edit { display: inline-flex; align-items: center; height: 44px; padding: 0 14px; border: 1px solid #dddde3; border-radius: 6px; background: #fff; font-size: 14px; font-weight: 600; line-height: 20px; }
+  @media (max-width: 800px) {
+    .board { padding: 24px; }
+    .variant { width: 100%; }
+  }
+  @media (max-width: 440px) {
+    .board { padding: 16px; }
+  }
+  </style>
+</head>
+<body>
+  <main class="board">
+    <h1>Excerpt Notes</h1>
+    <div class="variants">
+    <section class="variant">
+      <h2>Plain text · Collapsed</h2>
+      <article class="card collapsed">
+
+      <header class="card-header">
+        <div class="source-row">
+          <div class="control" aria-label="Move quote"><span class="grip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+          <div class="metadata">
+            <h3 class="title">The Quiet Between</h3>
+            <span class="location">Ch. 8 · p. 142</span>
+          </div>
+          <div class="control" aria-label="Expand quote"><span class="chevron" aria-hidden="true"></span></div>
+        </div>
+        <div class="tags"><span>#memory</span><span>#letting-go</span></div>
+      </header>
+        <div class="content">
+        <p class="quote">I kept the ticket long after I forgot where it had taken me.<br>
+        There was no date left on it, just a crease down the middle.<br>
+        When I held it to the light, I could almost read the station name.<br>
+        I put it back in the drawer and left the window open.</p>
+      </div>
+      </article>
+    </section>
+    <section class="variant">
+      <h2>Plain text · Expanded</h2>
+      <article class="card expanded">
+
+      <header class="card-header">
+        <div class="source-row">
+          <div class="control" aria-label="Move quote"><span class="grip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+          <div class="metadata">
+            <h3 class="title">The Quiet Between</h3>
+            <span class="location">Ch. 8 · p. 142</span>
+          </div>
+          <div class="control" aria-label="Collapse quote"><span class="chevron" aria-hidden="true"></span></div>
+        </div>
+        <div class="tags"><span>#memory</span><span>#letting-go</span></div>
+      </header>
+        <div class="content">
+        <p class="quote">I kept the ticket long after I forgot where it had taken me.<br>
+        There was no date left on it, just a crease down the middle.<br>
+        When I held it to the light, I could almost read the station name.<br>
+        I put it back in the drawer and left the window open.</p>
+      </div>
+      <section class="comment">
+        <h4>Comment</h4>
+        <p>I like the thought that a thing can matter long after you forget why you kept it.</p>
+        <span class="edit">Edit</span>
+      </section>
+      </article>
+    </section>
+    <section class="variant">
+      <h2>Dialogue · Collapsed</h2>
+      <article class="card collapsed">
+
+      <header class="card-header">
+        <div class="source-row">
+          <div class="control" aria-label="Move quote"><span class="grip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+          <div class="metadata">
+            <h3 class="title">Northbound</h3>
+            <span class="location">S02 · E04 · 18:32</span>
+          </div>
+          <div class="control" aria-label="Expand quote"><span class="chevron" aria-hidden="true"></span></div>
+        </div>
+        <div class="tags"><span>#home</span><span>#change</span></div>
+      </header>
+        <div class="content">
+        <div class="dialogue">
+          <div class="message mara">
+            <div class="bubble-group">
+              <span class="tail" aria-hidden="true"></span>
+              <div class="bubble">
+                <p class="speaker">Mara</p>
+                <p class="line">Do you miss the place, or who you were there?</p>
+              </div>
+            </div>
+            <div class="control edit-message" aria-label="Edit message"><span class="pencil" aria-hidden="true"></span></div>
+          </div>
+          <div class="message own">
+            <div class="bubble-group">
+              <span class="tail" aria-hidden="true"></span>
+              <div class="bubble">
+                <p class="speaker">Me</p>
+                <p class="line">This sounds like missing a version of yourself.</p>
+              </div>
+            </div>
+            <div class="control edit-message" aria-label="Edit message"><span class="pencil" aria-hidden="true"></span></div>
+          </div>
+          <div class="message jon">
+            <div class="bubble-group">
+              <span class="tail" aria-hidden="true"></span>
+              <div class="bubble">
+                <p class="speaker">Jon</p>
+                <p class="line">I think I miss the way I paid attention.</p>
+              </div>
+            </div>
+            <div class="control edit-message" aria-label="Edit message"><span class="pencil" aria-hidden="true"></span></div>
+          </div>
+          <div class="message mara">
+            <div class="bubble-group">
+              <span class="tail" aria-hidden="true"></span>
+              <div class="bubble">
+                <p class="speaker">Mara</p>
+                <p class="line">Maybe you can take that part with you.</p>
+              </div>
+            </div>
+            <div class="control edit-message" aria-label="Edit message"><span class="pencil" aria-hidden="true"></span></div>
+          </div>
+        </div>
+      </div>
+      </article>
+    </section>
+    <section class="variant">
+      <h2>Dialogue · Expanded</h2>
+      <article class="card expanded">
+
+      <header class="card-header">
+        <div class="source-row">
+          <div class="control" aria-label="Move quote"><span class="grip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+          <div class="metadata">
+            <h3 class="title">Northbound</h3>
+            <span class="location">S02 · E04 · 18:32</span>
+          </div>
+          <div class="control" aria-label="Collapse quote"><span class="chevron" aria-hidden="true"></span></div>
+        </div>
+        <div class="tags"><span>#home</span><span>#change</span></div>
+      </header>
+        <div class="content">
+        <div class="dialogue">
+          <div class="message mara">
+            <div class="bubble-group">
+              <span class="tail" aria-hidden="true"></span>
+              <div class="bubble">
+                <p class="speaker">Mara</p>
+                <p class="line">Do you miss the place, or who you were there?</p>
+              </div>
+            </div>
+            <div class="control edit-message" aria-label="Edit message"><span class="pencil" aria-hidden="true"></span></div>
+          </div>
+          <div class="message own">
+            <div class="bubble-group">
+              <span class="tail" aria-hidden="true"></span>
+              <div class="bubble">
+                <p class="speaker">Me</p>
+                <p class="line">This sounds like missing a version of yourself.</p>
+              </div>
+            </div>
+            <div class="control edit-message" aria-label="Edit message"><span class="pencil" aria-hidden="true"></span></div>
+          </div>
+          <div class="message jon">
+            <div class="bubble-group">
+              <span class="tail" aria-hidden="true"></span>
+              <div class="bubble">
+                <p class="speaker">Jon</p>
+                <p class="line">I think I miss the way I paid attention.</p>
+              </div>
+            </div>
+            <div class="control edit-message" aria-label="Edit message"><span class="pencil" aria-hidden="true"></span></div>
+          </div>
+          <div class="message mara">
+            <div class="bubble-group">
+              <span class="tail" aria-hidden="true"></span>
+              <div class="bubble">
+                <p class="speaker">Mara</p>
+                <p class="line">Maybe you can take that part with you.</p>
+              </div>
+            </div>
+            <div class="control edit-message" aria-label="Edit message"><span class="pencil" aria-hidden="true"></span></div>
+          </div>
+        </div>
+      </div>
+      <section class="comment">
+        <h4>Comment</h4>
+        <p>The last line is what made me write this down.</p>
+        <span class="edit">Edit</span>
+      </section>
+      </article>
+    </section>
+    </div>
+  </main>
+</body>
+</html>

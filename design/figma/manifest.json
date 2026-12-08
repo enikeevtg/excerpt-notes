@@ -1,0 +1,9 @@
+{
+  "name": "Excerpt Notes Mockups",
+  "id": "1500854589842038173",
+  "api": "1.0.0",
+  "main": "code.js",
+  "editorType": ["figma"],
+  "documentAccess": "dynamic-page",
+  "networkAccess": { "allowedDomains": ["none"] }
+}

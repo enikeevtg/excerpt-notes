@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Excerpt Notes — Edit note mockups</title>
+  <style>
+  :root {
+    color-scheme: light;
+    font: 14px/20px Inter, Arial, sans-serif;
+    color: #24242a;
+    background: #eeedf1;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  .board { max-width: 1480px; margin: auto; padding: 48px; }
+  h1 { margin: 0 0 28px; font-size: 30px; line-height: 38px; letter-spacing: -0.02em; }
+  .variants { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 32px; }
+  .variant { width: calc(50% - 16px); min-width: 0; }
+  .variant > h2 { margin: 0 0 8px; color: #62626e; font-size: 14px; line-height: 20px; font-weight: 600; }
+  .dialog {
+    display: flex; flex-direction: column; height: 672px;
+    background: #fff; border: 1px solid #dddde3; border-radius: 12px;
+    padding: 0 24px; box-shadow: 0 12px 32px #24242a14;
+  }
+  .heading, .actions { display: flex; align-items: center; flex-shrink: 0; }
+  .heading { height: 68px; justify-content: space-between; }
+  .heading h3 { margin: 0; font-size: 20px; line-height: 28px; font-weight: 650; }
+  .close { position: relative; width: 20px; height: 20px; color: #62626e; flex-shrink: 0; }
+  .close span {
+    position: absolute; top: 9px; left: 3px; width: 14px; height: 1.5px;
+    background: #62626e; border-radius: 1px; transform: rotate(45deg);
+  }
+  .close span + span { transform: rotate(-45deg); }
+  .fields {
+    flex: 1; min-height: 0; overflow-y: auto;
+    display: flex; flex-direction: column; gap: 10px; padding: 2px 8px 12px 2px;
+    scrollbar-color: #c9c8d1 transparent; scrollbar-width: thin;
+  }
+  .fields > *, .field, .source-grid { flex-shrink: 0; min-width: 0; }
+  .field { display: flex; flex-direction: column; gap: 4px; }
+  .label { font-size: 13px; line-height: 18px; font-weight: 550; color: #62626e; }
+  .value {
+    min-height: 36px; border: 1px solid #dddde3; border-radius: 6px;
+    padding: 7px 10px; background: #fbfbfc; overflow-wrap: anywhere;
+  }
+  .value.select { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .chevron { width: 7px; height: 7px; margin: 0 4px 3px 0; border-right: 1.5px solid #62626e; border-bottom: 1.5px solid #62626e; transform: rotate(45deg); }
+  .source-grid, .color-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+  .source-grid .field { flex: 1 1 28%; min-width: 120px; }
+  .color-grid .field { flex: 1 1 42%; }
+  .multiline { white-space: pre-wrap; min-height: 80px; }
+  .transcript { min-height: 180px; }
+  .short { min-height: 60px; }
+  .line { min-height: 44px; }
+  .hint { margin: 0; color: #62626e; font-size: 12px; line-height: 17px; }
+  .actions { min-height: 70px; justify-content: flex-end; gap: 8px; border-top: 1px solid #ebebef; }
+  .button {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 38px; border: 1px solid #dddde3; border-radius: 6px; padding: 0 14px;
+    background: #fff; font-weight: 600;
+  }
+  .save { background: #7057be; border-color: #7057be; color: #fff; }
+  .message { display: flex; flex-direction: column; gap: 8px; padding: 8px; border: 1px solid #dddde3; border-radius: 8px; }
+  .message-header { display: flex; align-items: flex-end; gap: 8px; }
+  .message-header .field { flex: 1; }
+  .remove { flex: 0 0 36px; padding: 8px; }
+  .insert { align-self: flex-start; min-height: 30px; font-size: 12px; padding: 0 10px; }
+  .dialogue-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .swatch { display: block; width: 28px; height: 22px; border-radius: 4px; }
+  @media (max-width: 1030px) {
+    .board { padding: 24px; }
+    .variant { width: min(100%, 672px); }
+  }
+  @media (max-width: 550px) {
+    .board { padding: 16px; }
+    .dialog { padding-inline: 14px; }
+    .source-grid .field { min-width: 105px; }
+  }
+  </style>
+</head>
+<body>
+  <main class="board">
+    <h1>Excerpt Notes · Edit note</h1>
+    <div class="variants">
+    <section class="variant">
+      <h2>Plain text</h2>
+      <article class="dialog">
+        <header class="heading"><h3>Edit note</h3><div class="close" aria-hidden="true"><span></span><span></span></div></header>
+        <div class="fields">
+          <div class="field"><div class="label">Source type</div><div class="value select"><span>Book</span><span class="chevron" aria-hidden="true"></span></div></div><div class="source-grid"><div class="field"><div class="label">Title</div><div class="value ">The Quiet Between</div></div><div class="field"><div class="label">Author</div><div class="value ">Ellis Shaw</div></div><div class="field"><div class="label">Part</div><div class="value ">II</div></div><div class="field"><div class="label">Chapter</div><div class="value ">8</div></div><div class="field"><div class="label">Page</div><div class="value ">142</div></div></div><div class="field"><div class="label">Format</div><div class="value select"><span>Default (plain text)</span><span class="chevron" aria-hidden="true"></span></div></div><div class="field"><div class="label">Quote</div><div class="value multiline">I kept the ticket long after I forgot where it had taken me.
+There was no date left on it, just a crease down the middle.
+When I held it to the light, I could almost read the station name.</div></div><div class="field"><div class="label">Tags</div><div class="value ">#memory #letting-go</div></div><div class="field"><div class="label">Comment</div><div class="value multiline short">I like the thought that a thing can matter long after you forget why you kept it.</div></div>
+        </div>
+        <footer class="actions"><span class="button">Cancel</span><span class="button save">Save note</span></footer>
+      </article>
+    </section>
+    <section class="variant">
+      <h2>Dialogue</h2>
+      <article class="dialog">
+        <header class="heading"><h3>Edit note</h3><div class="close" aria-hidden="true"><span></span><span></span></div></header>
+        <div class="fields">
+          <div class="field"><div class="label">Source type</div><div class="value select"><span>TV show</span><span class="chevron" aria-hidden="true"></span></div></div><div class="source-grid"><div class="field"><div class="label">Title</div><div class="value ">Northbound</div></div><div class="field"><div class="label">Season</div><div class="value ">2</div></div><div class="field"><div class="label">Episode</div><div class="value ">4</div></div><div class="field"><div class="label">Timestamp</div><div class="value ">18:32</div></div></div><div class="field"><div class="label">Format</div><div class="value select"><span>Dialogue</span><span class="chevron" aria-hidden="true"></span></div></div><div class="message">
+      <div class="message-header"><div class="field"><div class="label">Character</div><div class="value ">Mara</div></div><div class="button remove" aria-label="Remove message"><div class="close" aria-hidden="true"><span></span><span></span></div></div></div>
+      <div class="field"><div class="label">Line</div><div class="value multiline line">Do you miss the place, or who you were there?</div></div>
+      <span class="button insert">Add my comment after</span>
+    </div><div class="message">
+      <div class="message-header"><div class="field"><div class="label">Character</div><div class="value ">Jon</div></div><div class="button remove" aria-label="Remove message"><div class="close" aria-hidden="true"><span></span><span></span></div></div></div>
+      <div class="field"><div class="label">Line</div><div class="value multiline line">I think I miss the way I paid attention.</div></div>
+      <span class="button insert">Add my comment after</span>
+    </div><div class="color-grid"><div class="field"><div class="label">Mara</div><div class="value"><span class="swatch" style="background:#4c6a9c"></span></div></div><div class="field"><div class="label">Jon</div><div class="value"><span class="swatch" style="background:#519c4c"></span></div></div></div><div class="dialogue-actions"><span class="button">Add line</span><span class="button">Add my comment</span></div><div class="field"><div class="label">Tags</div><div class="value ">#home #change</div></div><div class="field"><div class="label">Comment</div><div class="value multiline short">The last line is what made me write this down.</div></div>
+        </div>
+        <footer class="actions"><span class="button">Cancel</span><span class="button save">Save note</span></footer>
+      </article>
+    </section>
+    <section class="variant">
+      <h2>AI chat</h2>
+      <article class="dialog">
+        <header class="heading"><h3>Edit note</h3><div class="close" aria-hidden="true"><span></span><span></span></div></header>
+        <div class="fields">
+          <div class="field"><div class="label">Source type</div><div class="value select"><span>AI chat</span><span class="chevron" aria-hidden="true"></span></div></div><div class="source-grid"><div class="field"><div class="label">Title</div><div class="value ">Keeping a reading journal</div></div><div class="field"><div class="label">Source</div><div class="value ">ChatGPT</div></div></div><div class="field"><div class="label">Chat transcript</div><div class="value multiline transcript">User: How can I keep track of the passages I want to reread?
+
+Assistant: Start with the passage and its source. Add one sentence about why you saved it.
+
+User: I want to make that a habit.</div><p class="hint">Use User: or Assistant: at the start of each turn. Multiline replies are supported.</p></div><div class="field"><div class="label">Tags</div><div class="value ">#reading #habits</div></div><div class="field"><div class="label">Comment</div><div class="value multiline short">Try this the next time a passage stays with me.</div></div>
+        </div>
+        <footer class="actions"><span class="button">Cancel</span><span class="button save">Save note</span></footer>
+      </article>
+    </section>
+    <section class="variant">
+      <h2>Dialogue · Scrolled</h2>
+      <article class="dialog">
+        <header class="heading"><h3>Edit note</h3><div class="close" aria-hidden="true"><span></span><span></span></div></header>
+        <div class="fields">
+          <div class="message">
+      <div class="message-header"><div class="field"><div class="label">Character</div><div class="value ">Jon</div></div><div class="button remove" aria-label="Remove message"><div class="close" aria-hidden="true"><span></span><span></span></div></div></div>
+      <div class="field"><div class="label">Line</div><div class="value multiline line">I think I miss the way I paid attention.</div></div>
+      <span class="button insert">Add my comment after</span>
+    </div><div class="color-grid"><div class="field"><div class="label">Mara</div><div class="value"><span class="swatch" style="background:#4c6a9c"></span></div></div><div class="field"><div class="label">Jon</div><div class="value"><span class="swatch" style="background:#519c4c"></span></div></div></div><div class="dialogue-actions"><span class="button">Add line</span><span class="button">Add my comment</span></div><div class="field"><div class="label">Tags</div><div class="value ">#home #change</div></div><div class="field"><div class="label">Comment</div><div class="value multiline short">The last line is what made me write this down.</div></div>
+        </div>
+        <footer class="actions"><span class="button">Cancel</span><span class="button save">Save note</span></footer>
+      </article>
+    </section>
+    </div>
+  </main>
+</body>
+</html>
