@@ -8,5 +8,5 @@ await build({
   format: "cjs",
   target: "es2022",
   minify: true,
-  external: ["obsidian", "@codemirror/state", "@codemirror/view"],
+  external: ["obsidian", "@codemirror/commands", "@codemirror/state", "@codemirror/view"],
 });

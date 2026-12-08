@@ -87,7 +87,12 @@
   border-start-start-radius: calc(var(--excerpt-card-radius) - var(--border-width));
   border-start-end-radius: calc(var(--excerpt-card-radius) - var(--border-width));
   background: var(--background-modifier-hover);
-  background: color-mix(in srgb, var(--text-normal) 14%, var(--background-secondary));
+}
+
+@supports (background: color-mix(in srgb, black, white)) {
+  .excerpt-card-header {
+    background: color-mix(in srgb, var(--text-normal) 14%, var(--background-secondary));
+  }
 }
 
 .excerpt-card .excerpt-metadata {
@@ -353,7 +358,12 @@
   border-radius: var(--excerpt-bubble-radius);
   border-end-start-radius: 0;
   background: var(--background-primary);
-  background: color-mix(in srgb, var(--excerpt-bubble-accent) 14%, var(--background-primary));
+}
+
+@supports (background: color-mix(in srgb, black, white)) {
+  .excerpt-bubble {
+    background: color-mix(in srgb, var(--excerpt-bubble-accent) 14%, var(--background-primary));
+  }
 }
 
 .theme-light .excerpt-bubble-green {
@@ -468,24 +478,50 @@
 
 .excerpt-chat-swatch {
   inline-size: 0.75em;
-  inline-size: 1cap;
   aspect-ratio: 1;
   border-radius: 50%;
   background-color: var(--excerpt-speaker-color);
   pointer-events: none;
 }
 
+@supports (inline-size: 1cap) {
+  .excerpt-chat-swatch {
+    inline-size: 1cap;
+  }
+}
+
 .excerpt-chat-input {
   flex: 1;
   min-width: 0;
+}
+
+.excerpt-chat-input .cm-editor {
   max-height: 10em;
+  font: inherit;
+}
+
+.excerpt-chat-input .cm-editor.cm-focused {
+  outline: none;
+}
+
+.excerpt-chat-input .cm-scroller {
   overflow: auto;
+  font: inherit;
+}
+
+.excerpt-chat-input .cm-content {
   padding-block: var(--size-4-2);
-  white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
 
-.excerpt-chat-input:empty::before {
+.excerpt-chat-input .cm-line {
+  padding-inline: 0;
+}
+
+.excerpt-chat-input .cm-editor[data-placeholder]::before {
+  position: absolute;
+  inset-block-start: var(--size-4-2);
+  inset-inline-start: 0;
   content: attr(data-placeholder);
   color: var(--text-faint);
   pointer-events: none;
@@ -530,9 +566,14 @@
 .modal.excerpt-modal {
   width: min(42rem, calc(100vw - var(--size-4-8)));
   height: min(25.41rem, 85vh);
-  height: min(25.41rem, 85dvh);
   display: flex;
   flex-direction: column;
+}
+
+@supports (height: 1dvh) {
+  .modal.excerpt-modal {
+    height: min(25.41rem, 85dvh);
+  }
 }
 
 .excerpt-modal .modal-content,
@@ -646,7 +687,7 @@
 }
 
 .excerpt-toolbar input:focus,
-.excerpt-card :is(input, textarea, .excerpt-chat-input):focus,
+.excerpt-card :is(input, textarea, .excerpt-chat-input .cm-content):focus,
 .excerpt-modal :is(input, select):focus {
   outline: none;
   box-shadow: none;

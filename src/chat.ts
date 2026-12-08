@@ -1,12 +1,9 @@
 import { Component, setIcon } from "obsidian";
+import { ChatEditor, MESSAGE_TAGS } from "./chat-editor";
 import {
   MESSAGE_STYLES, SELF, defaultSpeakerColor, normalizeSpeaker,
-  type ChatSubmission, type Message, type MessageContent, type MessageFormat, type MessageStyle,
+  type ChatSubmission, type Message, type MessageContent, type MessageStyle,
 } from "./model";
-
-const TAGS: Record<MessageStyle, "strong" | "em" | "u"> = {
-  bold: "strong", italic: "em", underline: "u",
-};
 
 export function renderMessageText(parent: HTMLElement, { text, formats }: MessageContent) {
   let offset = 0;
@@ -14,60 +11,17 @@ export function renderMessageText(parent: HTMLElement, { text, formats }: Messag
   for (const { from, to, styles } of formats ?? []) {
     parent.append(text.slice(offset, from));
     let span = parent;
-    for (const style of styles) span = span.createEl(TAGS[style]);
+    for (const style of styles) span = span.createEl(MESSAGE_TAGS[style]);
     span.setText(text.slice(from, to));
     offset = to;
   }
   parent.append(text.slice(offset));
 }
 
-function readMessageText(input: HTMLElement): MessageContent {
-  let text = "";
-  const formats: MessageFormat[] = [];
-  const append = (value: string, styles: MessageStyle[]) => {
-    if (!value) return;
-    if (styles.length) {
-      const previous = formats.at(-1);
-      if (previous?.to === text.length && previous.styles.join() === styles.join()) previous.to += value.length;
-      else formats.push({ from: text.length, to: text.length + value.length, styles });
-    }
-    text += value;
-  };
-
-  const read = (parent: HTMLElement, inherited: MessageStyle[]) => {
-    let previousBlock = false;
-    for (const node of Array.from(parent.childNodes)) {
-      if (node.nodeType === Node.TEXT_NODE) {
-        if (previousBlock) append("\n", inherited);
-        append(node.textContent ?? "", inherited);
-        previousBlock = false;
-        continue;
-      }
-      if (!node.instanceOf(HTMLElement)) continue;
-      const tag = node.tagName;
-      if (tag === "BR") {
-        if (node.nextSibling) append("\n", inherited);
-        previousBlock = false;
-        continue;
-      }
-      const block = tag === "DIV" || tag === "P";
-      if ((block || previousBlock) && node.previousSibling) append("\n", inherited);
-      const styles = MESSAGE_STYLES.filter(style => inherited.includes(style)
-        || (style === "bold" && (tag === "B" || tag === "STRONG" || /^(bold|[6-9]00)$/.test(node.style.fontWeight)))
-        || (style === "italic" && (tag === "I" || tag === "EM" || node.style.fontStyle === "italic"))
-        || (style === "underline" && (tag === "U" || node.style.textDecorationLine.includes("underline"))));
-      read(node, styles);
-      previousBlock = block;
-    }
-  };
-
-  read(input, []);
-  return { text, ...(formats.length ? { formats } : {}) };
-}
-
 export class ChatComposer extends Component {
   readonly element: HTMLFormElement;
   readonly input: HTMLElement;
+  private readonly editor: ChatEditor;
   private readonly name: HTMLInputElement;
   private readonly color: HTMLInputElement;
   private readonly swatch: HTMLElement;
@@ -77,9 +31,7 @@ export class ChatComposer extends Component {
   private readonly pills = new Map<string, HTMLButtonElement>();
   private readonly format = new Map<MessageStyle, HTMLButtonElement>();
   private readonly capsButton: HTMLButtonElement;
-  private caps = false;
   private colorChanged = false;
-  private selection?: Range;
   private selected?: string;
   private editing?: Message;
 
@@ -103,10 +55,8 @@ export class ChatComposer extends Component {
     });
 
     const row = fields.createDiv({ cls: "excerpt-chat-input-row" });
-    this.input = row.createDiv({
-      cls: "excerpt-chat-input",
-      attr: { contenteditable: "true", role: "textbox", "aria-multiline": "true", "aria-label": "Message", "data-placeholder": "Message" },
-    });
+    this.input = row.createDiv({ cls: "excerpt-chat-input" });
+    this.editor = new ChatEditor(this.input, () => this.element.requestSubmit(), () => this.syncFormat());
     this.send = this.button(row, "Send message", "send", "submit");
     this.error = this.element.createDiv({ cls: "excerpt-form-error", attr: { role: "alert" } });
     if (this.speakers.size) {
@@ -123,61 +73,15 @@ export class ChatComposer extends Component {
   onload() {
     for (const [style, button] of this.format) {
       this.registerDomEvent(button, "pointerdown", event => event.preventDefault());
-      this.registerDomEvent(button, "click", () => {
-        this.focusMessage();
-        this.input.ownerDocument.execCommand(style);
-        this.syncFormat();
-      });
+      this.registerDomEvent(button, "click", () => { this.editor.toggleFormat(style); });
     }
     this.registerDomEvent(this.capsButton, "pointerdown", event => event.preventDefault());
-    this.registerDomEvent(this.capsButton, "click", () => this.toggleCaps());
-    this.registerDomEvent(this.cancel, "click", () => { this.cancelEdit(); });
-    const rememberSelection = () => {
-      const range = this.messageSelection();
-      if (!range) return;
-      this.selection = range.cloneRange();
+    this.registerDomEvent(this.capsButton, "click", () => {
+      this.editor.toggleCaps();
       this.syncFormat();
-    };
-    this.registerDomEvent(this.input, "input", rememberSelection);
-    this.registerDomEvent(this.input, "keyup", rememberSelection);
-    this.registerDomEvent(this.input, "pointerup", rememberSelection);
-    this.registerDomEvent(this.input, "beforeinput", event => {
-      if (!event.instanceOf(InputEvent) || !this.caps || !event.cancelable || event.isComposing
-        || event.inputType !== "insertText" || !event.data) return;
-      const upper = event.data.toLocaleUpperCase();
-      if (upper === event.data) return;
-      event.preventDefault();
-      this.input.ownerDocument.execCommand("insertText", false, upper);
     });
-    this.registerDomEvent(this.input, "paste", event => {
-      event.preventDefault();
-      const text = event.clipboardData?.getData("text/plain") ?? "";
-      this.input.ownerDocument.execCommand("insertText", false, this.caps ? text.toLocaleUpperCase() : text);
-    });
-    this.registerDomEvent(this.input, "drop", event => event.preventDefault());
-    this.registerDomEvent(this.input, "keydown", event => {
-      if (event.isComposing) return;
-      const key = event.key.toLowerCase();
-      const selectAll = (event.metaKey || event.ctrlKey) && !event.altKey && !event.shiftKey
-        && (key === "a" || (event.code === "KeyA" && !/^[a-z]$/.test(key)));
-      if (selectAll) {
-        event.preventDefault();
-        event.stopPropagation();
-        const doc = this.input.ownerDocument;
-        const range = doc.createRange();
-        range.selectNodeContents(this.input);
-        const selection = doc.getSelection();
-        selection?.removeAllRanges();
-        selection?.addRange(range);
-        this.selection = range.cloneRange();
-        this.syncFormat();
-        return;
-      }
-      if (event.key !== "Enter" || event.shiftKey) return;
-      event.preventDefault();
-      event.stopPropagation();
-      this.element.requestSubmit();
-    });
+    this.registerDomEvent(this.cancel, "click", () => { this.cancelEdit(); });
+    this.register(() => this.editor.destroy());
     const changeColor = () => {
       this.colorChanged = true;
       this.updateSwatch();
@@ -217,9 +121,8 @@ export class ChatComposer extends Component {
     if (this.send.disabled) return;
     this.editing = message;
     this.select(message.speaker);
-    this.selection = undefined;
-    this.caps = false;
-    renderMessageText(this.input, message);
+    this.editor.load(message);
+    this.syncFormat();
     this.cancel.hidden = false;
     this.send.setAttribute("aria-label", "Save message");
   }
@@ -255,61 +158,14 @@ export class ChatComposer extends Component {
     this.swatch.setCssProps({ "--excerpt-speaker-color": this.color.value });
   }
 
-  private messageSelection() {
-    const selection = this.input.ownerDocument.getSelection();
-    if (!selection?.rangeCount) return;
-    const range = selection.getRangeAt(0);
-    if (this.input.contains(range.startContainer) && this.input.contains(range.endContainer)) return range;
-  }
-
-  private focusMessage() {
-    if (this.input.ownerDocument.activeElement === this.input && this.messageSelection()) return;
-    this.input.focus();
-    const selection = this.input.ownerDocument.getSelection();
-    if (!selection) return;
-    const range = this.selection?.cloneRange() ?? this.input.ownerDocument.createRange();
-    if (!this.selection || !this.input.contains(range.startContainer) || !this.input.contains(range.endContainer)) {
-      range.selectNodeContents(this.input);
-      range.collapse(false);
-    }
-    selection.removeAllRanges();
-    selection.addRange(range);
-  }
-
   private syncFormat() {
-    const doc = this.input.ownerDocument;
-    for (const [style, button] of this.format) button.setAttribute("aria-pressed", String(doc.queryCommandState(style)));
-    this.capsButton.setAttribute("aria-pressed", String(this.caps));
-  }
-
-  private toggleCaps() {
-    this.focusMessage();
-    const range = this.messageSelection();
-    if (range && !range.collapsed) {
-      const fragment = range.cloneContents();
-      const text = fragment.textContent ?? "";
-      const upper = text.toLocaleUpperCase();
-      const lower = upper === text;
-      const doc = this.input.ownerDocument;
-      const walker = doc.createTreeWalker(fragment, NodeFilter.SHOW_TEXT);
-      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-        const value = node.textContent ?? "";
-        node.textContent = lower ? value.toLocaleLowerCase() : value.toLocaleUpperCase();
-      }
-      const holder = this.input.cloneNode(false) as HTMLElement;
-      holder.append(fragment);
-      doc.execCommand("insertHTML", false, holder.innerHTML);
-    } else {
-      this.caps = !this.caps;
-    }
-    this.syncFormat();
+    for (const [style, button] of this.format) button.setAttribute("aria-pressed", String(this.editor.formatIsActive(style)));
+    this.capsButton.setAttribute("aria-pressed", String(this.editor.caps));
   }
 
   private reset() {
     this.editing = undefined;
-    this.selection = undefined;
-    this.caps = false;
-    this.input.empty();
+    this.editor.load();
     this.cancel.hidden = true;
     this.send.setAttribute("aria-label", "Send message");
     this.select();
@@ -319,7 +175,7 @@ export class ChatComposer extends Component {
   private async sendMessage() {
     if (this.send.disabled) return;
     const speaker = normalizeSpeaker(this.name.value);
-    const body = readMessageText(this.input);
+    const body = this.editor.read();
     if (!speaker || !body.text.trim()) {
       this.error.setText(speaker ? "Enter a message." : "Enter a character name.");
       return;
@@ -327,7 +183,7 @@ export class ChatComposer extends Component {
     this.send.disabled = true;
     this.name.disabled = true;
     this.color.disabled = true;
-    this.input.contentEditable = "false";
+    this.editor.setEditable(false);
     this.error.empty();
     let willRerender = false;
     try {
@@ -341,7 +197,7 @@ export class ChatComposer extends Component {
         this.send.disabled = false;
         this.name.disabled = false;
         this.color.disabled = false;
-        this.input.contentEditable = "true";
+        this.editor.setEditable(true);
       }
     }
   }

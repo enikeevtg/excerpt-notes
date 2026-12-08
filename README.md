@@ -14,6 +14,10 @@ Use **Copy properties** in the card settings to copy its metadata and characters
 
 Switch between Plain text and Chat in the metadata form. A chat turn in plain text looks like `– Hello [@me]`. Turns without a name alternate between `@my_friend` and `@me`.
 
+The **Search note** command reads Markdown files across the vault to find excerpts. Search runs locally. The card and property copy buttons write to the system clipboard. The plugin reads clipboard text when you paste or click **Paste properties**.
+
 Build from source with `npm ci && npm run build`.
+
+Push a Git tag that matches the version in `manifest.json` to build and publish a GitHub release. GitHub Actions attests `main.js` and `styles.css` before publishing them with `manifest.json`.
 
 Excerpt Notes is available under the [MIT License](LICENSE).

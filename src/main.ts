@@ -1,5 +1,5 @@
 import {
-  Component, ConfirmationModal, Editor, MarkdownView, Menu, Modal, Notice, Plugin, TFile, TFolder, editorInfoField,
+  Component, Editor, MarkdownView, Menu, Modal, Notice, Plugin, TFile, TFolder, editorInfoField,
   type EditorPosition,
 } from "obsidian";
 import { EditorView, ViewPlugin } from "@codemirror/view";
@@ -637,20 +637,6 @@ export default class ExcerptNotes extends Plugin {
         return false;
       }
     };
-    if (typeof ConfirmationModal === "function") {
-      const modal = new ConfirmationModal(this.app).addClass("excerpt-delete-modal");
-      modal.setTitle(title).setContent(details);
-      modal.addCancelButton("Cancel");
-      modal.addButton(button => button.setButtonText("Delete").setDestructive().onClick(async () => {
-        button.setDisabled(true);
-        const removed = await remove();
-        if (!removed) button.setDisabled(false);
-        return !removed;
-      }));
-      modal.open();
-      return;
-    }
-
     const modal = new Modal(this.app);
     modal.modalEl.addClass("excerpt-delete-modal");
     modal.setTitle(title).setContent(details);
